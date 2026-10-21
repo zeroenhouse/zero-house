@@ -1,0 +1,10 @@
+# 個人の設定・鍵（絶対に公開しない）
+config.json
+credentials.json
+token.json
+memory.json
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

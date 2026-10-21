@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jarvis</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="name">JARVIS</h1>
+      <p id="badges"></p>
+    </header>
+
+    <div id="orb" class="idle" aria-hidden="true"><div class="core"></div></div>
+    <p id="status">「起動」を押してください</p>
+
+    <div id="controls">
+      <button id="start" class="primary">起動</button>
+      <button id="mic" title="押して話す" disabled>🎤 押して話す</button>
+      <label class="toggle"><input type="checkbox" id="wake" checked> 名前を呼んだら反応</label>
+      <button id="reset" title="会話をリセット" disabled>リセット</button>
+    </div>
+
+    <form id="form">
+      <input id="text" type="text" placeholder="文字で話しかける（Enter で送信）" autocomplete="off" disabled>
+    </form>
+
+    <section id="log" aria-live="polite"></section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

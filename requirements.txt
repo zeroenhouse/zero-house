@@ -1,0 +1,11 @@
+anthropic>=1.17,<2
+fastapi>=0.115
+uvicorn>=0.30
+requests>=2.32
+pillow>=10.4
+tzdata>=2024.1
+google-api-python-client>=2.140
+google-auth-oauthlib>=1.2
+# 拍手で起動する機能（scripts/clap_trigger.py）用
+sounddevice>=0.5
+numpy>=2.0

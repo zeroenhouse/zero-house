@@ -1,0 +1,30 @@
+{
+  "anthropic_api_key": "ここに sk-ant- から始まるキーを貼る",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+
+  "assistant_name": "ジャービス",
+  "user_name": "あなたの名前",
+  "call_user": "ご主人様",
+  "city": "東京",
+  "timezone": "Asia/Tokyo",
+  "wake_words": ["ジャービス", "じゃーびす", "jarvis"],
+
+  "elevenlabs_api_key": "",
+  "elevenlabs_voice_id": "",
+
+  "apps": {
+    "メモ帳": "notepad.exe",
+    "電卓": "calc.exe",
+    "エクスプローラー": "explorer.exe",
+    "Chrome": "chrome.exe",
+    "VS Code": "code",
+    "Spotify": "spotify:",
+    "YouTube": "https://www.youtube.com",
+    "Gmail": "https://mail.google.com",
+    "カレンダー": "https://calendar.google.com"
+  },
+  "work_mode_apps": ["Gmail", "カレンダー", "VS Code"],
+
+  "port": 8340
+}

@@ -1,0 +1,86 @@
+:root {
+  --bg: #050b14;
+  --panel: #0c1726;
+  --text: #d7e8ff;
+  --muted: #7d93b2;
+  --accent: #3fa9ff;
+  --accent-2: #8fe3ff;
+  --user: #1b3a5c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #0b1d33 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header { text-align: center; }
+h1 { letter-spacing: 0.4em; font-weight: 300; margin: 0; color: var(--accent-2); }
+#badges { color: var(--muted); font-size: 13px; min-height: 1em; }
+
+/* ---------- 光る球 ---------- */
+#orb {
+  width: 200px; height: 200px;
+  margin: 28px 0 12px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: radial-gradient(circle, rgba(63,169,255,.25) 0%, rgba(63,169,255,0) 70%);
+  transition: transform .3s;
+}
+#orb .core {
+  width: 110px; height: 110px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--accent-2), var(--accent) 45%, #0a3a6b 100%);
+  box-shadow: 0 0 40px var(--accent), 0 0 90px rgba(63,169,255,.5);
+}
+#orb.idle .core { opacity: .55; }
+#orb.listening .core { animation: breathe 2.4s ease-in-out infinite; }
+#orb.awake .core { animation: breathe .9s ease-in-out infinite; box-shadow: 0 0 60px var(--accent-2), 0 0 120px var(--accent); }
+#orb.thinking .core { animation: spin 1.2s linear infinite; background: conic-gradient(var(--accent-2), var(--accent), #0a3a6b, var(--accent-2)); }
+#orb.speaking .core { animation: talk .35s ease-in-out infinite alternate; }
+
+@keyframes breathe { 50% { transform: scale(1.08); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes talk { from { transform: scale(.95); } to { transform: scale(1.15); } }
+
+#status { color: var(--muted); min-height: 1.5em; text-align: center; }
+
+/* ---------- 操作 ---------- */
+#controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; margin: 8px 0 16px; }
+button {
+  background: var(--panel); color: var(--text);
+  border: 1px solid #23405f; border-radius: 999px;
+  padding: 10px 18px; font-size: 15px; cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .4; cursor: default; }
+button.primary { background: var(--accent); color: #031222; border: none; font-weight: 600; }
+button.recording { background: #c0392b; border-color: #c0392b; }
+.toggle { color: var(--muted); font-size: 14px; display: flex; gap: 6px; align-items: center; }
+
+#form { width: 100%; }
+#text {
+  width: 100%; padding: 12px 16px; font-size: 16px;
+  background: var(--panel); color: var(--text);
+  border: 1px solid #23405f; border-radius: 12px;
+}
+#text:focus { outline: none; border-color: var(--accent); }
+
+/* ---------- 会話ログ ---------- */
+#log { width: 100%; margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.msg { padding: 10px 14px; border-radius: 12px; line-height: 1.6; white-space: pre-wrap; max-width: 90%; }
+.msg.user { align-self: flex-end; background: var(--user); }
+.msg.jarvis { align-self: flex-start; background: var(--panel); border: 1px solid #1a3150; }
+.msg.system { align-self: center; color: var(--muted); font-size: 13px; }
