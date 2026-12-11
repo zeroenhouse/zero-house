@@ -14,8 +14,8 @@
 | 7 | 機種ページ・記事ページ | 完了 | 機種76ページ、記事10本、ツール4、固定11、独自研究2（計128ページ） |
 | 8 | SEO・AIO | 完了 | `SEO_AIO.md`。Search Console等は公開後 |
 | 9 | 公開可能データ連携 | 完了 | 機械割91機種（公開76／確認中15）、都道府県別店舗数47。Drive「パチスロ必勝教室」フォルダに公開用マスタ3シートを新規作成 |
-| 10 | GitHub登録 | 一部 | zero-house の `claude/intelligent-gates-ewo53e` にコミット。単独リポジトリ（private）を作成予定／作成済みなら下記 |
-| 11 | 無料公開環境へのデプロイ | **承認待ち** | Cloudflare Pages アカウント・トークンが必要。プレビューは Claude アーティファクト（非公開）で確認 |
+| 10 | GitHub登録 | 一部 | zero-house の `claude/intelligent-gates-ewo53e` にコミット済。単独リポジトリ `pachislot-school` の作成はこの環境の権限で拒否（403）→ ユーザーが private で作成後、`pachislot-school/` の中身を移して `automation/github/deploy.yml` を `.github/workflows/` に置く |
+| 11 | 無料公開環境へのデプロイ | **承認待ち** | Cloudflare Pages アカウント・トークンが必要。プレビュー：Claude アーティファクト「パチスロ必勝教室（プレビュー）」（所有者のみ閲覧可。`preview/` はディレクトリURLを index.html に置換したコピー、gitignore） |
 | 12 | 自動更新システム | 実装済（未稼働） | `automation/apps-script/sync_public_master.gs`、`automation/github/deploy.yml`、`scripts/sync-sheets.mjs` |
 | 13 | 動作検証 | 完了 | validate 0エラー（確認日空欄の警告19）、リンク切れ0、非公開語0、JSエラー0、SP横はみ出し0 |
 
@@ -27,6 +27,10 @@
 4. AdSense・GA4 の ID（パチンコ系サイトの AdSense 審査可否は未確認）。
 5. 閉店店舗リスト、`2026-09-25_note掲載用_スロット記事3本.md` の所在。
 6. robots.txt の AI学習クローラー拒否方針の確認。
+
+## Drive（新規作成のみ）
+フォルダ「パチスロ必勝教室」：公開用マスタ_スロット設定別機械割／公開用マスタ_都道府県別店舗数／調査原票_情報取得元（いずれも共有設定は変更していない＝非公開）。
+Apps Script 設置とウェブ公開（CSV）はユーザー操作が必要。
 
 ## 次にやること（承認不要）
 - メーカー公式資料で機械割を再照合し A 判定を増やす（特にジャグラー等のメーカー「未確認」行の補完）。

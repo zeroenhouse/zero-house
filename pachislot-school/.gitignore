@@ -3,3 +3,4 @@ node_modules/
 data/private_blocklist.txt
 .env
 *.local.*
+preview/

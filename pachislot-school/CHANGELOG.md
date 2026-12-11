@@ -9,3 +9,5 @@
 - 品質：`validate`・`privacy-guard`（禁止語は gitignore のローカルファイル／Secret）・`check-links`。公開ドキュメントから Drive ファイルIDを削除。
 - 自動更新：Apps Script（ホワイトリスト列のみ転記）、GitHub Actions（毎日 sync→検証→ビルド→チェック→Cloudflare Pages、公開承認フラグ付き）。
 - Drive：フォルダ「パチスロ必勝教室」を新規作成し、公開用マスタ2シートと調査原票を作成（既存ファイルは未変更）。
+- プレビュー：Claude アーティファクトに非公開で掲載。単独GitHubリポジトリ作成は権限不足（403）でユーザー対応待ち。
+- 公開データの照合元の多くが一撃であるため、CIの本番デプロイは `PUBLIC_LAUNCH_APPROVED` で明示承認されるまで停止する設計にした。
