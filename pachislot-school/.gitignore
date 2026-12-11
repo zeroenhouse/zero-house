@@ -4,3 +4,4 @@ data/private_blocklist.txt
 .env
 *.local.*
 preview/
+work/
