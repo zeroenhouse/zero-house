@@ -1,0 +1,17 @@
+{
+  "name": "pachislot-school",
+  "version": "0.1.0",
+  "private": true,
+  "description": "パチスロ必勝教室：データと理論で学ぶパチンコ・スロット情報サイト（静的サイト生成）",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "sync": "node scripts/sync-sheets.mjs",
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "guard": "node scripts/privacy-guard.mjs",
+    "links": "node scripts/check-links.mjs dist",
+    "check": "npm run validate && npm run build && npm run guard && npm run links",
+    "serve": "python3 -m http.server 8765 -d dist"
+  }
+}

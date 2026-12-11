@@ -1,0 +1,59 @@
+# このファイルは、pachislot-school を単独リポジトリにしたときに .github/workflows/deploy.yml として置く。
+# （zero-house リポジトリ内ではサブディレクトリのため、ルートの .github には置かない）
+name: build-and-deploy
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 21 * * *'   # 毎日 06:17 JST
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: 公開用マスタの同期
+        env:
+          SHEET_CSV_SLOT_PAYOUT: ${{ secrets.SHEET_CSV_SLOT_PAYOUT }}
+          SHEET_CSV_STORE_COUNTS: ${{ secrets.SHEET_CSV_STORE_COUNTS }}
+        run: node scripts/sync-sheets.mjs
+      - name: データ検証
+        run: node scripts/validate.mjs
+      - name: ビルド
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          PUBLISH_LEVELS: ${{ vars.PUBLISH_LEVELS }}
+          GA4_ID: ${{ vars.GA4_ID }}
+          ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
+          SEARCH_CONSOLE_VERIFICATION: ${{ vars.SEARCH_CONSOLE_VERIFICATION }}
+          CONTACT_URL: ${{ vars.CONTACT_URL }}
+        run: node scripts/build.mjs
+      - name: 非公開情報チェック（1件でもあれば公開中止）
+        env:
+          PRIVATE_BLOCKLIST: ${{ secrets.PRIVATE_BLOCKLIST }}
+        run: node scripts/privacy-guard.mjs dist data
+      - name: リンク検査
+        run: node scripts/check-links.mjs dist
+      - name: 同期で変わったデータをコミット
+        run: |
+          if [ -n "$(git status --porcelain data/masters)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/masters && git commit -m "data: 公開用マスタを同期" && git push
+          fi
+      - name: Cloudflare Pages へデプロイ（Secret設定時のみ）
+        # 公開承認（B判定データ掲載の可否などを確認済み）を vars.PUBLIC_LAUNCH_APPROVED=true で明示するまでデプロイしない
+        if: env.HAS_CF == 'true' && vars.PUBLIC_LAUNCH_APPROVED == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@3 pages deploy dist --project-name=pachislot-school --branch=main
+      - name: 成果物を保存（デプロイ先未設定時の確認用）
+        uses: actions/upload-artifact@v4
+        with: { name: site, path: dist, retention-days: 7 }
