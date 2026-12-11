@@ -24,6 +24,9 @@ fs.rmSync(DIST, { recursive: true, force: true });
 const makers = readCsv(path.join(DATA, 'masters/makers.csv'));
 const makerBySlugName = Object.fromEntries(makers.map(m => [m.name, m]));
 const SET_KEYS = ['s1', 's2', 's3', 's4', 's5', 's6'];
+const SRC_FILE = path.join(DATA, 'masters/slot_payout_sources.csv');
+const sourcesBy = {};
+if (fs.existsSync(SRC_FILE)) for (const r of readCsv(SRC_FILE)) (sourcesBy[r.machine_id] ||= []).push(r);
 const machinesAll = readCsv(path.join(DATA, 'masters/slot_payout.csv')).map(r => {
   const settings = SET_KEYS.map((k, i) => {
     const raw = r[k];
@@ -37,6 +40,7 @@ const machinesAll = readCsv(path.join(DATA, 'masters/slot_payout.csv')).map(r =>
     ...r, settings, lo, hi,
     spread: lo && hi ? +(hi.v - lo.v).toFixed(1) : null,
     makerInfo: makerBySlugName[r.maker] || null,
+    sources: sourcesBy[r.id] || (r.source_url ? [{ source: new URL(r.source_url).hostname, url: r.source_url, kind: '', checked_date: r.checked_date }] : []),
     publishable: PUBLISH_LEVELS.includes(r.confidence),
     url: `/slot/machines/${r.id}/`,
   };
@@ -56,7 +60,7 @@ const CAT = {
 };
 const CONF_LABEL = {
   A: 'メーカー公式資料で照合済',
-  B: '専門資料で照合（メーカー公式未照合）',
+  B: '複数の資料で照合（メーカー公式未照合）',
   C: '単一の二次資料のみ（数値非掲載）',
 };
 const pct = v => v == null ? '' : v.toFixed(1) + '%';
@@ -258,7 +262,8 @@ ${adSlot('in')}
 <tr><th>区分</th><td>${esc(m.category)}</td></tr>
 <tr><th>タイプ</th><td>${esc(m.game_type)}</td></tr>
 <tr><th>型式名</th><td>${m.model_no ? esc(m.model_no) : '<span class="na">未確認</span>'}</td></tr>
-<tr><th>導入開始日</th><td><span class="na">未確認</span></td></tr>
+<tr><th>検定番号</th><td>${m.kentei_no ? esc(m.kentei_no) : '<span class="na">未確認</span>'}</td></tr>
+<tr><th>導入開始日</th><td>${m.release_date ? `<time datetime="${m.release_date}">${fmtDate(m.release_date)}</time>` : '<span class="na">未確認</span>'}</td></tr>
 <tr><th>設定段階</th><td>${okSets.length}段階の数値を確認${noneSets.length ? `（設定${noneSets.join('・')}は非搭載）` : ''}</td></tr>
 <tr><th>情報の確認状況</th><td><span class="conf conf-${m.confidence}">${m.confidence}</span> ${esc(m.verify_note)}</td></tr>
 <tr><th>最終確認日</th><td>${m.checked_date ? fmtDate(m.checked_date) : '記録なし'}</td></tr>
@@ -294,7 +299,8 @@ ${sameMaker.length ? `<h3>${esc(m.maker)}の他の機種</h3><ul class="inline-l
 
 <h2 id="source">出典・確認状況</h2>
 <ul class="src">
-<li>照合に使用した資料：<a href="${esc(m.source_url)}" rel="nofollow noopener" target="_blank">${esc(new URL(m.source_url).hostname)}</a>（${esc(m.verify_note)}）</li>
+<li>確認方法：${esc(m.verify_note)}</li>
+${m.sources.map(o => `<li>照合資料：<a href="${esc(o.url)}" rel="nofollow noopener" target="_blank">${esc(o.source)}</a>${o.kind ? `（${esc(o.kind)}）` : ''}${o.checked_date ? ` 確認日${esc(o.checked_date)}` : ''}</li>`).join('')}
 <li>メーカー公式資料での照合：${m.confidence === 'A' ? '済' : '未完了（確認でき次第更新します）'}</li>
 <li>当サイトの計算値（理論差枚・台粗利・順位）は、上記の機械割から算出したものです。</li>
 </ul>
