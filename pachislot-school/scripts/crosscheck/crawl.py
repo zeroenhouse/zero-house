@@ -34,23 +34,29 @@ def parse_table(page,keys=('出玉率','機械割')):
         if not any(k in t for k in keys): continue
         res={}
         for tr in re.findall(r'(?s)<tr.*?</tr>',t):
-            cells=[re.sub(r'\s+','',text(c)) for c in re.findall(r'(?s)<t[hd][^>]*>(.*?)</t[hd]>',tr)]
+            cells=[re.sub(r'\s+',' ',unicodedata.normalize('NFKC',text(c))).strip() for c in re.findall(r'(?s)<t[hd][^>]*>(.*?)</t[hd]>',tr)]
             if not cells: continue
-            mm=re.match(r'^(?:設定)?([1-6])$',cells[0])
+            mm=re.match(r'^(?:設定)?([1-6])$',cells[0].replace(' ',''))
             if not mm: continue
             # payout cell = last cell with a %
             pv=None
             for c in reversed(cells[1:]):
-                x=re.search(r'(\d{2,3}(?:\.\d+)?)[%％]',c)
+                x=re.search(r'(\d{2,3}(?:\.\d+)?)\s*%',c)
                 if x: pv=float(x.group(1)); break
                 if c in('-','ー','－','―','—'): pv='x'; break
+            if pv is None:
+                # 数値と「%」が別のセル・別のタグに分かれている表に対応
+                xs=re.findall(r'(?<![\d/.])(\d{2,3}\.\d+)\s*%',' '.join(cells[1:]))
+                if xs: pv=float(xs[-1])
             res[int(mm.group(1))]=pv
         if res: return res, re.sub(r'\s+',' ',text(t))[:300]
     return None,None
 out={}
 if os.path.exists(OUT): out=json.load(open(OUT))
+ONLY=set(filter(None,os.environ.get('ONLY','').split(',')))
 for r in rows:
-    if r['id'] in out: continue
+    if ONLY and r['id'] not in ONLY: continue
+    if r['id'] in out and not ONLY: continue
     name=r['name']; q=urllib.parse.quote(name); rec={'name':name}
     if SRC=='chon':
         js=get(f'https://chonborista.com/wp-json/wp/v2/search?search={q}&per_page=10')
