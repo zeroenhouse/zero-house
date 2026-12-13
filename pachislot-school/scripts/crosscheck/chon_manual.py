@@ -3,7 +3,7 @@ import json,re,sys
 sys.argv=['x','none']
 src=open('./scripts/crosscheck/crawl.py').read()
 ns={}; exec(src.split('out={}')[0],ns)
-M={'s0007':'https://chonborista.com/slot/enta-slot/234002/','s0008':'https://chonborista.com/slot/sankyo-slot/222563/',
+M={'s0003':'https://chonborista.com/slot/universal-slot/200140/','s0041':'https://chonborista.com/slot/kitadenshi/263127/','s0007':'https://chonborista.com/slot/enta-slot/234002/','s0008':'https://chonborista.com/slot/sankyo-slot/222563/',
 's0010':'https://chonborista.com/slot/sankyo-slot/208363/','s0011':'https://chonborista.com/slot/sansei-slot/270768/',
 's0013':'https://chonborista.com/slot/bisty-slot/202486/','s0015':'https://chonborista.com/slot/sankyo-slot/252081/',
 's0016':'https://chonborista.com/slot/daito-slot/175043/','s0033':'https://chonborista.com/slot/daito-slot/256112/',
